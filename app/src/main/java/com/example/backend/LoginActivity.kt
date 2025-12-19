@@ -14,22 +14,21 @@ class LoginActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_login)
 
-        val loginName = findViewById<EditText>(R.id.loginNameEt)
-        val loginPassword = findViewById<EditText>(R.id.loginPasswordEt)
+        val login_name = findViewById<EditText>(R.id.etUsername)
+        val login_password = findViewById<EditText>(R.id.etPassword)
 
-        val loginBtn = findViewById<Button>(R.id.loginBtn)
+        val signInBtn = findViewById<Button>(R.id.btnSignIn)
 
         // Extract data from SignupActivity
-        val registeredFirstName = intent.getStringExtra("firstName")
-        val registeredLastName = intent.getStringExtra("lastName")
+        val registeredName = intent.getStringExtra("Name")
         val registeredPassword = intent.getStringExtra("password")
 
-        loginBtn.setOnClickListener {
+        signInBtn.setOnClickListener {
 
-            val fullName = "$registeredFirstName $registeredLastName"
+           val fullName = "$registeredName"
 
-            if (loginName.text.toString() == fullName &&
-                loginPassword.text.toString() == registeredPassword) {
+            if (login_name.text.toString() == fullName &&
+                login_password.text.toString() == registeredPassword) {
 
                 Toast.makeText(this, "Login Successful!", Toast.LENGTH_LONG).show()
             } else {
