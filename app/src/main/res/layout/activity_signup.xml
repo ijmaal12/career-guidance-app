@@ -127,12 +127,16 @@
             android:layout_marginTop="24dp">
 
             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:text="Already have an account? "
                 android:textSize="14sp"
                 android:textColor="@color/black" />
 
             <TextView
                 android:id="@+id/tvSignIn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:text="Sign In"
                 android:textSize="14sp"
                 android:textColor="@color/primary"
