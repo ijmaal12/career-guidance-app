@@ -1,0 +1,38 @@
+package com.example.backend.chatbot
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.example.backend.R
+
+class ChatAdapter(private val messages: List<ChatMessage>) :
+    RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
+
+    override fun getItemViewType(position: Int): Int {
+        return if (messages[position].isUser) 1 else 2
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
+        val layout = if (viewType == 1)
+            R.layout.item_chat_user
+        else
+            R.layout.item_chat_ai
+
+        val view = LayoutInflater.from(parent.context)
+            .inflate(layout, parent, false)
+
+        return ChatViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
+        holder.message.text = messages[position].text
+    }
+
+    override fun getItemCount() = messages.size
+
+    class ChatViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val message: TextView = view.findViewById(R.id.tvMessage)
+    }
+}

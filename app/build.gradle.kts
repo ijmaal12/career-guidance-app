@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -8,14 +10,32 @@ android {
     namespace = "com.example.backend"
     compileSdk = 36
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.example.backend"
         minSdk = 23
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // 🔑 LOAD GEMINI API KEY FROM local.properties (EXPLICITLY)
+        val properties = Properties()
+        val localPropsFile = rootProject.file("local.properties")
+        if (localPropsFile.exists()) {
+            properties.load(localPropsFile.inputStream())
+        }
+
+        val geminiApiKey = properties.getProperty("GEMINI_API_KEY") ?: ""
+
+        buildConfigField(
+            "String",
+            "GEMINI_API_KEY",
+            "\"$geminiApiKey\""
+        )
     }
 
     buildTypes {
@@ -27,31 +47,36 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     kotlinOptions {
         jvmTarget = "11"
     }
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.firebase.firestore)
-    // 🔥 Firebase BOM (controls all Firebase versions)
+
+    // 🤖 Gemini Android SDK
+    implementation("com.google.ai.client.generativeai:generativeai:0.7.0")
+
+    // 🔥 Firebase BOM
     implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
-
-// 🔐 Firebase Authentication
     implementation("com.google.firebase:firebase-auth-ktx")
-
-// 📦 Cloud Firestore
     implementation("com.google.firebase:firebase-firestore-ktx")
+
+    // 🌐 Networking (optional / future use)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

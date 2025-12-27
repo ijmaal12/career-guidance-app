@@ -16,10 +16,10 @@ class HomeActivity : AppCompatActivity() {
 
         val tvWelcome = findViewById<TextView>(R.id.tvWelcome)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
+        val btnStartAssessment = findViewById<Button>(R.id.btnStartAssessment)
 
         val auth = FirebaseAuth.getInstance()
         val db = FirebaseFirestore.getInstance()
-
         val user = auth.currentUser
 
         if (user != null) {
@@ -40,6 +40,11 @@ class HomeActivity : AppCompatActivity() {
                 .addOnFailureListener {
                     tvWelcome.text = "Welcome!"
                 }
+        }
+
+        // 🧠 Start Assessment
+        btnStartAssessment.setOnClickListener {
+            startActivity(Intent(this, AssessmentActivity::class.java))
         }
 
         // 🔴 Logout
